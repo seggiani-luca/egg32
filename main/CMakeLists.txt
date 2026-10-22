@@ -11,6 +11,7 @@ idf_component_register(
 		"game/menu.c"
 		"game/state.c"
 		"game/pet.c"
+		"game/serial.c"
 	INCLUDE_DIRS
 		"."
 		"game"
@@ -20,5 +21,6 @@ idf_component_register(
 		esp_driver_gpio
 		esp_lcd
 		esp_timer
+		nvs_flash
 		freertos
 )

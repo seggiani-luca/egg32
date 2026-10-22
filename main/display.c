@@ -122,7 +122,7 @@ void display_text(
 	...
 ) {
 	// format
-	char buf[16]; // not getting any longer on 128px
+	char buf[17]; // not getting any longer on 128px
 
     va_list args;
     va_start(args, fmt);

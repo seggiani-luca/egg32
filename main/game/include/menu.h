@@ -23,6 +23,16 @@ extern game_option game_options[NUM_GAME_OPTIONS];
 // current game option
 extern int current_option;
 
+// settings menu element
+typedef struct {
+	const char* name;
+	void (*setup)();
+} setting_option;
+
+// table of settings options
+#define NUM_SET_OPTIONS 2
+extern setting_option setting_options[NUM_SET_OPTIONS];
+
 // base game function
 int base_game_func(
 	uint64_t frame,
@@ -39,5 +49,9 @@ int sleep_game_func(uint64_t frame, uint64_t rtc_delta, int a, int b, int c);
 int bluetooth_game_func(uint64_t frame, uint64_t rtc_delta, int a, int b, int c);
 int stats_game_func(uint64_t frame, uint64_t rtc_delta, int a, int b, int c);
 int options_game_func(uint64_t frame, uint64_t rtc_delta, int a, int b, int c);
+
+// special game functions
+int first_setup_func(uint64_t frame, uint64_t rtc_delta, int a, int b, int c);
+int credits_func(uint64_t frame, uint64_t rtc_delta, int a, int b, int c);
 
 #endif

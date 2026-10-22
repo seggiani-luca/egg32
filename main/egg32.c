@@ -57,11 +57,6 @@ void app_main(void) {
 		time_deep_sleep();
 	}
 
-	if(cause == CAUSE_NONE) {
-		// TODO: temporary, store to persistent storage
-		pet_init(&main_pet);
-	}
-
 	// initialize display
 	display_init();
 	display_clear(0x00);
@@ -84,11 +79,14 @@ void app_main(void) {
 			display_clear(0x00);
 
 			// calculate real time delta
-			uint64_t delta = (FRAME_PERIOD + rtc_time) / 1000LL;
+			uint64_t rtc_delta = (FRAME_PERIOD + rtc_time) / 1000LL;
 			rtc_time = 0;
+			
+			// calcualte in-game delta
+			uint64_t igc_delta = FRAME_PERIOD / 1000LL;
 
 			// hook to game update
-            int alive = game_update(frame_idx++, delta);
+            int alive = game_update(frame_idx++, rtc_delta, igc_delta);
 			if(alive > 0) last_alive_time = now;
 			
 			// check if should sleep 

@@ -122,18 +122,6 @@ int pet_game_option_preference(pet* p, game_option* opt) {
 	return 0;
 }
 
-void pet_init(pet* p) {
-	// TODO: temporary, store to persistent storage
-	snprintf(p->name, sizeof(p->name), "Luca");
-	p->pers = TIMID;
-	
-	const pet_personality_traits* traits = get_pet_traits(p->pers);
-
-	p->hunger     = traits->hungry_hi * PET_STAT_MULTI;
-	p->dirtiness  = traits->dirty_hi * PET_STAT_MULTI;
-	p->sleepiness = PET_STAT_MAX * PET_STAT_MULTI; 
-}
-
 // clamp value between min and max
 int clamp(int val, int min, int max) {
 	if(val < min) return min;
@@ -142,12 +130,16 @@ int clamp(int val, int min, int max) {
 	return val;
 }
 
-void pet_update(pet* p, uint64_t rtc_delta) {
+void pet_update(pet* p, uint64_t rtc_delta, uint64_t igc_delta) {
 	const pet_personality_traits* traits = get_pet_traits(p->pers);
 
 	p->hunger     -= rtc_delta / traits->hunger_div; 
 	p->dirtiness  -= rtc_delta / traits->dirtiness_div;
-	p->sleepiness -= rtc_delta / traits->sleepiness_div;
+	p->sleepiness -= igc_delta / traits->sleepiness_div;
+
+	// recover sleepiness via offtime
+	uint64_t off_delta = rtc_delta - igc_delta;
+	p->sleepiness += off_delta / traits->sleepiness_div;
 
 	p->hunger = clamp(p->hunger, 0, PET_STAT_MAX * PET_STAT_MULTI);
 	p->dirtiness = clamp(p->dirtiness, 0, PET_STAT_MAX * PET_STAT_MULTI);
@@ -159,13 +151,14 @@ const char* get_pet_mood(pet* p) {
 	return "felice";
 }
 
-const char* get_pet_personality(pet* p) {
-	switch(p->pers) {
+const char* get_pet_personality(pet_personality pers) {
+	switch(pers) {
 		case SCRUFFY: return "trasandato";
 		case FUSSY: return "schizzinoso";
 		case TIMID: return "timido";
 		case POLITE: return "educato";
 		case ROWDY: return "litigioso";
+		default: break;
 	}
 
 	return "boh";

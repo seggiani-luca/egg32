@@ -21,6 +21,7 @@ typedef enum {
 	TIMID,   // sleepy, higher thresholds
 	POLITE,  // high thresholds overall
 	ROWDY, // low thresholds overall
+	NUM_PERSONALITIES
 } pet_personality;
 
 // actual personality traits
@@ -52,11 +53,8 @@ typedef struct {
 // main pet instance
 extern pet main_pet;
 
-// initialize pet statistics 
-void pet_init(pet* p);
-
 // update pet statistics
-void pet_update(pet* p, uint64_t rtc_delta);
+void pet_update(pet* p, uint64_t rtc_delta, uint64_t igc_delta);
 
 // pet accessors
 int pet_is_hungry(pet* p);
@@ -75,6 +73,6 @@ int pet_game_option_preference(pet* p, game_option* opt);
 const char* get_pet_mood(pet* p);
 
 // get pet personality string
-const char* get_pet_personality(pet* p);
+const char* get_pet_personality(pet_personality pers);
 
 #endif
