@@ -4,9 +4,17 @@ idf_component_register(
 		"display.c"
 		"gpio.c"
 		"time.c"
-		"game.c"
+		"game/animation.c"
+		"game/core.c"
+		"game/gui.c"
+		"game/input.c"
+		"game/menu.c"
+		"game/state.c"
+		"game/pet.c"
 	INCLUDE_DIRS
 		"."
+		"game"
+		"game/include"
 	PRIV_REQUIRES
 		esp_driver_i2c
 		esp_driver_gpio

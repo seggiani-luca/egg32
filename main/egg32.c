@@ -1,3 +1,4 @@
+#include "game/include/core.h"
 #include "include/display.h"
 #include "include/gpio.h"
 #include "include/time.h"
@@ -6,6 +7,8 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include <stdint.h>
+
+#include "include/pet.h"
 
 /* system messages */
 
@@ -28,12 +31,7 @@ int64_t last_alive_time = 0;
 // current frame idx
 uint64_t frame_idx = 0;
 
-/* main routine */
-
-// game logic hooks
-int game_awake(); 
-int game_update(uint64_t frame, uint64_t rtc_delta);
-int game_sleep(); 
+/* main routine */ 
 
 // shows a message
 void signal_msg(const char* msg) {
@@ -57,6 +55,11 @@ void app_main(void) {
 	if(cause == CAUSE_TIMER) {
 		rtc_time += SLEEP_TIME;
 		time_deep_sleep();
+	}
+
+	if(cause == CAUSE_NONE) {
+		// TODO: temporary, store to persistent storage
+		pet_init(&main_pet);
 	}
 
 	// initialize display
