@@ -4,54 +4,70 @@
 #include "include/state.h"
 #include <stddef.h>
 
-// menu element
+// visual menu item description with atlas icon coordinates
 typedef struct {
 	const char* name;
-	int u, v;
+	int u, v; // cell coordinates in sprite atlas
 } menu_option;
 
-// game option
+// game option linking a visual menu item to its state callback
 typedef struct {
 	menu_option menu;
 	game_func func;
 } game_option;
 
-// table of game options
+// number of primary menu options
 #define NUM_GAME_OPTIONS 8
+
+// primary game options table
 extern game_option game_options[NUM_GAME_OPTIONS];
 
-// current game option
+// currently selected option in primary menu
 extern int current_option;
 
-// settings menu element
+// settings menu entry with action callback
 typedef struct {
 	const char* name;
-	void (*setup)();
+	void (*setup)(void);
 } setting_option;
 
-// table of settings options
+// number of settings menu options
 #define NUM_SET_OPTIONS 2
+
+// settings options table
 extern setting_option setting_options[NUM_SET_OPTIONS];
 
-// base game function
+// minigame menu entry with target state 
+typedef struct {
+	const char* name;
+	game_func target;
+} minigame_option;
+
+// number of minigames 
+#define NUM_MINIGAMES 4
+
+// minigame table
+extern minigame_option minigame_options[NUM_MINIGAMES];
+
+// main base gameplay loop state function
 int base_game_func(
 	uint64_t frame,
 	uint64_t rtc_delta,
 	int a, int b, int c
 );
 
-// other game functions
-int eat_game_func(uint64_t frame, uint64_t rtc_delta, int a, int b, int c);
-int shower_game_func(uint64_t frame, uint64_t rtc_delta, int a, int b, int c);
-int kiss_game_func(uint64_t frame, uint64_t rtc_delta, int a, int b, int c);
-int play_game_func(uint64_t frame, uint64_t rtc_delta, int a, int b, int c);
-int sleep_game_func(uint64_t frame, uint64_t rtc_delta, int a, int b, int c);
-int bluetooth_game_func(uint64_t frame, uint64_t rtc_delta, int a, int b, int c);
-int stats_game_func(uint64_t frame, uint64_t rtc_delta, int a, int b, int c);
-int options_game_func(uint64_t frame, uint64_t rtc_delta, int a, int b, int c);
+// sub-state game functions
+int eat_game_func(uint64_t, uint64_t, int, int, int);
+int shower_game_func(uint64_t, uint64_t, int, int, int);
+int kiss_game_func(uint64_t, uint64_t, int, int, int);
+int play_game_func(uint64_t, uint64_t, int, int, int);
+int sleep_game_func(uint64_t, uint64_t, int, int, int);
+int bluetooth_game_func(uint64_t, uint64_t, int, int, int);
+int stats_game_func(uint64_t, uint64_t, int, int, int);
+int options_game_func(uint64_t, uint64_t, int, int, int);
 
-// special game functions
-int first_setup_func(uint64_t frame, uint64_t rtc_delta, int a, int b, int c);
-int credits_func(uint64_t frame, uint64_t rtc_delta, int a, int b, int c);
+// special initialization and info states
+int first_setup_func(uint64_t, uint64_t, int, int, int);
+int credits_func(uint64_t, uint64_t, int, int, int);
 
-#endif
+#endif // MENU_H

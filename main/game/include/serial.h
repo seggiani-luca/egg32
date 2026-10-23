@@ -3,19 +3,19 @@
 
 #include "pet.h"
 
-// initialize storage 
-void serial_init(); 
+// initializes NVS non-volatile storage
+void serial_init(void);
 
-// is a pet defined?
-int serial_pet_defined();
+// checks if valid pet data exists in storage
+int serial_pet_defined(void);
 
-// reset pet in storage 
-void serial_reset_pet();
+// erases pet data from storage
+void serial_reset_pet(void);
 
-// get pet from storage
+// loads pet data from storage
 void serial_read_pet(pet* p);
 
-// write pet to storage
+// saves pet data to storage
 void serial_write_pet(pet* p);
 
-#endif
+#endif // SERIAL_H

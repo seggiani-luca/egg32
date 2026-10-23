@@ -1,43 +1,55 @@
 #ifndef ANIMATION_H
 #define ANIMATION_H
 
-// single animation step 
+#include <stdint.h>
+
+// single animation step
 typedef struct {
-	int u, v;
-	int frames; // frames to hold step for
+	int u, v;   // cell coordinates in atlas
+	int frames; // frames to hold step for (0 terminates sequence)
 } anim_step;
 
-// animations are frame pointers (contiguos)
+// animation sequence pointer (terminated by step with frames == 0)
 typedef const anim_step* anim;
 
-// animation definitions
+// built-in animation sequences
 extern const anim_step idle_sad[];
 extern const anim_step idle_happy[];
 extern const anim_step joyjump[];
+extern const anim_step walk[];
 
-// gets base animation based on stats (sad, happy, ...)
-anim get_base_anim();
+// gets base idle animation based on pet mood
+anim get_base_anim(void);
 
-// gets moodier/happier animation from base
+// gets emotional variation animation from base
 anim get_variation_anim(anim base, int delta);
 
-// gets current looping animation
-anim get_current_anim();
+// gets currently playing animation
+anim get_current_anim(void);
 
-// set pet animation
+// sets active pet animation
 void set_pet_anim(anim a);
 
-// pet walk parameters
-#define WALK_CHANCE 5  // chance /100 to start walk each frame
-#define WALK_FRAMES 40 // frames to walk for
+// walking parameters
+#define WALK_CHANCE 5  // chance out of 100 to start walk each frame
+#define WALK_FRAMES 40 // duration of walk in frames
 
-// start pet walk if needed
-void anim_try_walk();
+// starts pet walk if random chance hits
+void anim_try_walk(void);
 
-// stop pet walk
-void anim_stop_walk();
+// stops pet walk immediately
+void anim_stop_walk(void);
 
-// animate character
-void animate_pet();
+// particle parameters
+#define PARTICLE_FRAMES 15             // duration of particles in frames
+#define PARTICLE_NUMBER 3              // number of particles to spawn
+#define PARTICLE_WIGGLE_AMPLITUDE 3.0f // amplitude of horizontal wiggle
+#define PARTICLE_WIGGLE_PERIOD 12.0f   // period of horizontal wiggle
 
-#endif
+// spawn particles
+void anim_particles(int u, int v);
+
+// updates animation timer and renders pet sprite
+void animate_pet(uint64_t frame);
+
+#endif // ANIMATION_H

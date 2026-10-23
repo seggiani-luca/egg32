@@ -5,49 +5,42 @@
 #include "include/menu.h"
 #include "include/serial.h"
 #include "include/input.h"
-#include "include/gpio.h"
-#include "include/display.h"
 
-/* game hooks */
-
-int game_awake() {
-	// check for pet
+int game_awake(void) {
 	serial_init();
-	int def = serial_pet_defined();
+	int defined = serial_pet_defined();
 
-	if(!def) {
+	if (!defined) {
 		enter_game_func(first_setup_func);
 	} else {
 		serial_read_pet(&main_pet);
 	}
 
-	// reset animation
 	set_pet_anim(get_base_anim());
-	
 	return 0;
 }
 
 int game_update(uint64_t frame, uint64_t rtc_delta, uint64_t igc_delta) {
-	// get input
 	game_input input;
 	input_poll(&input);
 
-	// signal if alive 
+	// signal user activity
 	int ret = input.active;
 
-	// update pet
+	// advance pet needs
 	pet_update(&main_pet, rtc_delta, igc_delta);
 
-	// call current function
-	ret |= cur_game_func(
+	// execute current game state handler
+	int subret = cur_game_func(
 		frame, rtc_delta,
 		input.a, input.b, input.c
 	);
 
-	return ret;
+	if(subret < 0) return subret;
+	else return ret || subret;
 }
 
-int game_sleep() {
+int game_sleep(void) {
 	serial_write_pet(&main_pet);
 	return 0;
 }

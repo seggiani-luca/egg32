@@ -9,12 +9,12 @@
 #define BUTTON_C_PIN GPIO_NUM_0 // C button (rightmost)
 
 // initializes gpio pins
-void gpio_init();
+void gpio_init(void);
 
-// returns value of a pin 
+// returns current logic level of a pin
 int gpio_get_pin(gpio_num_t pin);
 
-// wait for a pin to transistion, returns value 
+// waits for a pin to transition, returns new logic level
 int gpio_wait_pin(gpio_num_t pin);
 
-#endif
+#endif // GPIO_H

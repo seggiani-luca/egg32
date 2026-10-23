@@ -6,11 +6,11 @@ idf_component_register(
 		"time.c"
 		"game/animation.c"
 		"game/core.c"
-		"game/gui.c"
 		"game/input.c"
 		"game/menu.c"
 		"game/state.c"
 		"game/pet.c"
+		"game/item.c"
 		"game/serial.c"
 	INCLUDE_DIRS
 		"."

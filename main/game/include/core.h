@@ -3,16 +3,16 @@
 
 #include <stdint.h>
 
-// game initialization hook
+// game initialization hook on wakeup
 int game_awake(void);
 
-// game update hook
-// frame:     current frame (from wakeup)
-// rtc_delta: real time delta in ms 
-// igc_delta: in game time delta in ms 
+// game update hook run each frame
+// frame:     current frame index since wakeup
+// rtc_delta: real-time delta in milliseconds
+// igc_delta: in-game active time delta in milliseconds
 int game_update(uint64_t frame, uint64_t rtc_delta, uint64_t igc_delta);
 
-// game quit hook
+// game sleep hook run before entering sleep
 int game_sleep(void);
 
-#endif
+#endif // CORE_H

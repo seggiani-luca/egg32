@@ -1,107 +1,97 @@
-#include "game/include/core.h"
+#include "include/time.h"
 #include "include/display.h"
 #include "include/gpio.h"
-#include "include/time.h"
+#include "game/include/core.h"
+#include "game/include/pet.h"
+
 #include "esp_attr.h"
 #include "esp_log.h"
+#include "esp_sleep.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
+
 #include <stdint.h>
 
-#include "include/pet.h"
-
 /* system messages */
-
-// status messages
 #define AWAKE_MSG " ~ Buongiorno ~ "
 #define SLEEP_MSG " ~ Buonanotte ~ "
 #define MSG_TIME  1000
 
 /* time counters */
 
-// total game time (counting sleep) 
+// total accumulated sleep time in RTC memory across timer wakeups
 RTC_DATA_ATTR int64_t rtc_time = 0;
 
-// last fame time
+// timestamp of previous frame
 int64_t last_frame_time = 0;
 
-// last alive time 
+// timestamp of last user input activity
 int64_t last_alive_time = 0;
 
-// current frame idx
+// monotonic frame counter
 uint64_t frame_idx = 0;
 
-/* main routine */ 
-
-// shows a message
-void signal_msg(const char* msg) {
+// displays a splash message and pauses briefly
+static void signal_msg(const char* msg) {
 	display_clear(0x00);
 	display_text(0, 16, msg);
 	display_flush();
 	vTaskDelay(pdMS_TO_TICKS(MSG_TIME));
 }
 
-#include "esp_sleep.h"
-
 // main application routine
-void app_main(void) {	
-	// get awake cause
+void app_main(void) {
 	awake_cause cause = time_awake_cause();
-    
-	// initialize gpio pins (here, as they trigger wakeup)
+
+	// initialize gpio pins early as they trigger wakeup
 	gpio_init();
-	
-	// if timer wakeup, update RTC time and go back to sleep
-	if(cause == CAUSE_TIMER) {
+
+	// if woke up via timer, accumulate RTC sleep time and go back to sleep
+	if (cause == CAUSE_TIMER) {
 		rtc_time += SLEEP_TIME;
 		time_deep_sleep();
 	}
 
-	// initialize display
+	// initialize and clear display
 	display_init();
 	display_clear(0x00);
 
-	// signal awake
 	signal_msg(AWAKE_MSG);
-
-	// hook to game awake
 	game_awake();
 
-	// main loop 
-    for(;;) {
-		// get current time
-        int64_t now = time();
+	// main application loop
+	for (;;) {
+		int64_t now = time();
 
-		// mantain constant framerate
-        if (now - last_frame_time >= FRAME_PERIOD) {
-            last_frame_time = now;
+		// maintain constant framerate
+		if (now - last_frame_time >= FRAME_PERIOD) {
+			last_frame_time = now;
 
 			display_clear(0x00);
 
-			// calculate real time delta
+			// calculate real-time delta (including sleep duration) in ms
 			uint64_t rtc_delta = (FRAME_PERIOD + rtc_time) / 1000LL;
 			rtc_time = 0;
-			
-			// calcualte in-game delta
+
+			// calculate active in-game delta in ms
 			uint64_t igc_delta = FRAME_PERIOD / 1000LL;
 
-			// hook to game update
-            int alive = game_update(frame_idx++, rtc_delta, igc_delta);
-			if(alive > 0) last_alive_time = now;
-			
-			// check if should sleep 
-			if(alive < 0 || now - last_alive_time > SLEEP_TIMEOUT) {
-				// hook to game sleep 
-				game_sleep();
+			// tick game logic
+			int alive = game_update(frame_idx++, rtc_delta, igc_delta);
+			if (alive > 0) {
+				last_alive_time = now;
+			}
 
+			// enter sleep on explicit request or inactivity timeout
+			if (alive < 0 || now - last_alive_time > SLEEP_TIMEOUT) {
+				game_sleep();
 				signal_msg(SLEEP_MSG);
 				time_deep_sleep();
 			}
 
 			display_flush();
-        }
+		}
 
-		// wait
-        vTaskDelay(pdMS_TO_TICKS(1));
-    }
+		vTaskDelay(pdMS_TO_TICKS(1));
+	}
 }
