@@ -6,8 +6,9 @@ static int lastA = 0;
 static int lastB = 0;
 static int lastC = 0;
 
-void input_poll(game_input* input) {
-	if (!input) return;
+void input_poll(game_input *input) {
+	if (!input)
+		return;
 
 	// sample current button levels
 	int curA = gpio_get_pin(BUTTON_A_PIN);

@@ -1,8 +1,8 @@
-#include "include/time.h"
-#include "include/display.h"
-#include "include/gpio.h"
 #include "game/include/core.h"
 #include "game/include/pet.h"
+#include "include/display.h"
+#include "include/gpio.h"
+#include "include/time.h"
 
 #include "esp_attr.h"
 #include "esp_log.h"
@@ -15,7 +15,7 @@
 /* system messages */
 #define AWAKE_MSG " ~ Buongiorno ~ "
 #define SLEEP_MSG " ~ Buonanotte ~ "
-#define MSG_TIME  1000
+#define MSG_TIME 1000
 
 /* time counters */
 
@@ -32,7 +32,7 @@ int64_t last_alive_time = 0;
 uint64_t frame_idx = 0;
 
 // displays a splash message and pauses briefly
-static void signal_msg(const char* msg) {
+static void signal_msg(const char *msg) {
 	display_clear(0x00);
 	display_text(0, 16, msg);
 	display_flush();

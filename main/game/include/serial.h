@@ -13,9 +13,15 @@ int serial_pet_defined(void);
 void serial_reset_pet(void);
 
 // loads pet data from storage
-void serial_read_pet(pet* p);
+void serial_read_pet(pet *p);
 
 // saves pet data to storage
-void serial_write_pet(pet* p);
+void serial_write_pet(pet *p);
 
-#endif // SERIAL_H
+// loads furniture data from storage
+void serial_read_furniture(void);
+
+// saves furniture data to storage
+void serial_write_furniture(void);
+
+#endif

@@ -1,10 +1,10 @@
 #include "include/display.h"
+#include "driver/i2c_master.h"
+#include "esp_err.h"
 #include "esp_lcd_panel_dev.h"
 #include "esp_lcd_panel_io.h"
 #include "esp_lcd_panel_ops.h"
 #include "esp_lcd_panel_ssd1306.h"
-#include "driver/i2c_master.h"
-#include "esp_err.h"
 #include "esp_log.h"
 #include <stdarg.h>
 #include <stdio.h>
@@ -53,7 +53,8 @@ void display_init(void) {
 		.height = LCD_V_RES,
 	};
 	panel_config.vendor_config = &ssd1306_config;
-	ESP_ERROR_CHECK(esp_lcd_new_panel_ssd1306(io_handle, &panel_config, &panel_handle));
+	ESP_ERROR_CHECK(
+		esp_lcd_new_panel_ssd1306(io_handle, &panel_config, &panel_handle));
 	ESP_ERROR_CHECK(esp_lcd_panel_reset(panel_handle));
 	ESP_ERROR_CHECK(esp_lcd_panel_init(panel_handle));
 	ESP_ERROR_CHECK(esp_lcd_panel_disp_on_off(panel_handle, true));
@@ -64,21 +65,16 @@ void display_init(void) {
 }
 
 void display_off(void) {
-	if (!i2c_bus) return;
+	if (!i2c_bus)
+		return;
 	ESP_ERROR_CHECK(esp_lcd_panel_disp_on_off(panel_handle, false));
 }
 
-void display_clear(uint8_t byte) {
-	memset(fbuf, byte, LCD_BUF_SIZE);
-}
+void display_clear(uint8_t byte) { memset(fbuf, byte, LCD_BUF_SIZE); }
 
 void display_flush(void) {
-	ESP_ERROR_CHECK(esp_lcd_panel_draw_bitmap(
-		panel_handle,
-		0, 0,
-		LCD_H_RES, LCD_V_RES,
-		fbuf
-	));
+	ESP_ERROR_CHECK(esp_lcd_panel_draw_bitmap(panel_handle, 0, 0, LCD_H_RES,
+											  LCD_V_RES, fbuf));
 }
 
 void display_cell(int x, int y, int u, int v, int w, int h) {
@@ -95,20 +91,27 @@ void display_cell(int x, int y, int u, int v, int w, int h) {
 			int dy = y / 8 + j;
 
 			// bounds check, allowing partial off-screen draws
-			if (sx < 0 || sx >= ATLAS_WIDTH
-			 || sy < 0 || sy >= ATLAS_HEIGHT / 8
-			 || dx < 0 || dx >= LCD_H_RES
-			 || dy < 0 || dy >= LCD_V_RES / 8) {
+			if (sx < 0 || sx >= ATLAS_WIDTH || sy < 0 ||
+				sy >= ATLAS_HEIGHT / 8 || dx < 0 || dx >= LCD_H_RES || dy < 0 ||
+				dy >= LCD_V_RES / 8) {
 				continue;
 			}
 
-			fbuf[dy * LCD_H_RES + dx] |= atlas_data[sy * ATLAS_WIDTH + sx];
+			// clip properly
+			int src = sy * ATLAS_WIDTH + sx;
+			int dst = dy * LCD_H_RES + dx;
+
+			uint8_t color = atlas_color[src];
+			uint8_t alpha = atlas_alpha[src];
+
+			fbuf[dst] = (fbuf[dst] & ~alpha) | (color & alpha);
 		}
 	}
 }
 
-void display_text(int x, int y, const char* fmt, ...) {
-	char buf[17]; // max 16 chars fit across 128px screen (16 * 8px) + null terminator
+void display_text(int x, int y, const char *fmt, ...) {
+	char buf[17]; // max 16 chars fit across 128px screen (16 * 8px) + null
+				  // terminator
 
 	va_list args;
 	va_start(args, fmt);
@@ -127,12 +130,8 @@ void display_text(int x, int y, const char* fmt, ...) {
 		}
 		c -= 32;
 
-		int sx = (c % CHARS_PER_ROW) * CHAR_WIDTH;
-		int sy = (c / CHARS_PER_ROW) * CHAR_HEIGHT;
-		display_cell(
-			x + i * CHAR_WIDTH, y,
-			sx, sy,
-			CHAR_WIDTH, CHAR_HEIGHT
-		);
+		int sx = (c % CHARS_PER_ROW) * GLYPH_WIDTH;
+		int sy = (c / CHARS_PER_ROW) * GLYPH_HEIGHT;
+		display_cell(x + i * GLYPH_WIDTH, y, sx, sy, GLYPH_WIDTH, GLYPH_HEIGHT);
 	}
 }
