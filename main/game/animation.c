@@ -26,6 +26,10 @@ const anim_step walk[] = {
 
 const anim_step asleep[] = {{.u = 6, .v = 8, .frames = 8}, {0}};
 
+const anim_step watch_left[] = {{.u = 12, .v = 14, .frames = 8}, {0}};
+
+const anim_step watch_right[] = {{.u = 18, .v = 14, .frames = 8}, {0}};
+
 // current looping animation sequence
 static anim current_anim = idle_happy;
 

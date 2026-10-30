@@ -4,7 +4,7 @@
 #include <stdint.h>
 
 // timing constants
-#define FRAME_RATE_HZ 10						 // target framerate
+#define FRAME_RATE_HZ 12						 // target framerate
 #define FRAME_PERIOD (1000000LL / FRAME_RATE_HZ) // frame period in microseconds
 
 // sleep constants

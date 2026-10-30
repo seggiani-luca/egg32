@@ -7,6 +7,7 @@
 #include "include/pet.h"
 #include "include/serial.h"
 #include "include/state.h"
+#include "include/minigame.h"
 #include <stdio.h>
 
 #define SELECTION_WAIT 10
@@ -18,10 +19,7 @@ game_option game_options[NUM_GAME_OPTIONS] = {
 	{.menu = {.name = "Arredo", .u = 24, .v = 28}, .func = furniture_game_func},
 	{.menu = {.name = "Bacini", .u = 4, .v = 6}, .func = kiss_game_func},
 	{.menu = {.name = "Giochi", .u = 6, .v = 6}, .func = play_game_func},
-	// {
-	// 	.menu = { .name = "Bluetooth", .u = 10, .v = 6 },
-	// 	.func = bluetooth_game_func
-	// },
+	// { .menu = { .name = "Bluetooth", .u = 10, .v = 6 }, .func = bluetooth_game_func },
 	{.menu = {.name = "Statistiche", .u = 12, .v = 6}, .func = stats_game_func},
 	{.menu = {.name = "Opzioni", .u = 14, .v = 6}, .func = options_game_func},
 };
@@ -343,10 +341,9 @@ int kiss_game_func(uint64_t frame, uint64_t rtc_delta, int a, int b, int c) {
 /* minigame menu */
 
 minigame_option minigame_options[NUM_MINIGAMES] = {
-	{.name = "Dest./sinistra", .target = NULL},
-	{.name = "Fruttivendolo", .target = NULL},
-	{.name = "Simon dice", .target = NULL},
-	{.name = "Vagabondo", .target = NULL}};
+	{.name = "Dest./sinistra", .target = left_right_minigame},
+	{.name = "Fruttivendolo", .target = catch_fruit_minigame}
+};
 
 int play_game_func(uint64_t frame, uint64_t rtc_delta, int a, int b, int c) {
 	static int selected_minigame = 0;
@@ -354,6 +351,7 @@ int play_game_func(uint64_t frame, uint64_t rtc_delta, int a, int b, int c) {
 	// trigger minigame target
 	if (b && minigame_options[selected_minigame].target) {
 		enter_game_func(minigame_options[selected_minigame].target);
+		return 1;
 	}
 
 	if (a) {
@@ -520,6 +518,7 @@ int options_game_func(uint64_t frame, uint64_t rtc_delta, int a, int b, int c) {
 	// trigger option callback
 	if (b && setting_options[selected_setting].setup) {
 		setting_options[selected_setting].setup();
+		return 1;
 	}
 
 	if (a) {
@@ -684,7 +683,7 @@ typedef enum {
 	SETUP_CONFIRM = 3
 } first_setup_step;
 
-#define NAME_ALPHABET                                                          \
+#define NAME_ALPHABET \
 	"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 "
 #define NAME_ALPHABET_LEN (sizeof(NAME_ALPHABET) - 1)
 

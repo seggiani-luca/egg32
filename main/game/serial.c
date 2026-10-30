@@ -158,3 +158,56 @@ void serial_write_furniture(void) {
 	ESP_ERROR_CHECK(nvs_commit(h));
 	nvs_close(h);
 }
+
+// NVS minigame key prefix
+#define SERIAL_HISCORE_PREFIX "hs_"
+
+int serial_read_hiscore(const char *game) {
+	// get NVS handle
+    nvs_handle_t h;
+    ESP_ERROR_CHECK(nvs_open(SERIAL_NAMESPACE, NVS_READONLY, &h));
+
+	// build key
+    char key[16];
+    snprintf(key, sizeof(key), SERIAL_HISCORE_PREFIX "%s", game);
+
+	// get high score
+    int val = 0;
+    esp_err_t err = nvs_get_i32(h, key, (int32_t *)&val);
+
+    nvs_close(h);
+
+    if (err == ESP_ERR_NVS_NOT_FOUND)
+        return 0;
+
+    ESP_ERROR_CHECK(err);
+    return val;
+}
+
+void serial_write_hiscore(const char *game, int val) {
+	// get NVS handle
+    nvs_handle_t h;
+    ESP_ERROR_CHECK(nvs_open(SERIAL_NAMESPACE, NVS_READWRITE, &h));
+
+	// build key
+    char key[16];
+    snprintf(key, sizeof(key), SERIAL_HISCORE_PREFIX "%s", game);
+
+    // read existing high score
+    int32_t hiscore = 0;
+    esp_err_t err = nvs_get_i32(h, key, &hiscore);
+
+    if (err == ESP_ERR_NVS_NOT_FOUND) {
+        hiscore = 0;
+    } else {
+        ESP_ERROR_CHECK(err);
+    }
+
+    // update only if new record
+    if (val > hiscore) {
+        ESP_ERROR_CHECK(nvs_set_i32(h, key, val));
+        ESP_ERROR_CHECK(nvs_commit(h));
+    }
+
+    nvs_close(h);
+}

@@ -18,6 +18,8 @@ extern const anim_step idle_happy[];
 extern const anim_step joyjump[];
 extern const anim_step walk[];
 extern const anim_step asleep[];
+extern const anim_step watch_left[];
+extern const anim_step watch_right[];
 
 // gets base idle animation based on pet mood
 anim get_base_anim(void);

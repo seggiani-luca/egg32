@@ -24,4 +24,10 @@ void serial_read_furniture(void);
 // saves furniture data to storage
 void serial_write_furniture(void);
 
+// loads minigame high score from storage
+int serial_read_hiscore(const char* game);
+
+// saves minigame high score to storage
+void serial_write_hiscore(const char* game, int val);
+
 #endif
