@@ -1,0 +1,1 @@
+This is meant to include the enclosure project (FreeCAD), and the 3d-printable .STLs in the fab/ directory.

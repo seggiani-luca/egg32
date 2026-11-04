@@ -1,0 +1,88 @@
+** Drc report for egg32.kicad_pcb **
+** Created on 2026-10-28T00:47:42 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 18 DRC violations **
+[malformed_courtyard]: Footprint has malformed courtyard (not a closed shape)
+    Local override; error
+    @(108.3200 mm, 58.7800 mm): Footprint ESP32C3
+[malformed_courtyard]: Footprint has malformed courtyard (not a closed shape)
+    Local override; error
+    @(108.3200 mm, 58.7800 mm): Footprint ESP32C3
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(108.3200 mm, 74.0200 mm): PTH pad -1 [/5V] of ESP32C3
+    @(119.5500 mm, 64.3000 mm): Footprint SSD1306
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(110.8600 mm, 74.0200 mm): PTH pad -2 [/GND] of ESP32C3
+    @(119.5500 mm, 64.3000 mm): Footprint SSD1306
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(113.4000 mm, 74.0200 mm): PTH pad -3 [/3.3V] of ESP32C3
+    @(119.5500 mm, 64.3000 mm): Footprint SSD1306
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(126.1000 mm, 74.0200 mm): PTH pad 0 [/BT_A] of ESP32C3
+    @(119.5500 mm, 64.3000 mm): Footprint SSD1306
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(123.5600 mm, 74.0200 mm): PTH pad 1 [/BT_B] of ESP32C3
+    @(119.5500 mm, 64.3000 mm): Footprint SSD1306
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(121.0200 mm, 74.0200 mm): PTH pad 2 [unconnected-(ESP32C3-GPIO2-Pad2)] of ESP32C3
+    @(119.5500 mm, 64.3000 mm): Footprint SSD1306
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(118.4800 mm, 74.0200 mm): PTH pad 3 [/BT_C] of ESP32C3
+    @(119.5500 mm, 64.3000 mm): Footprint SSD1306
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(115.9400 mm, 74.0200 mm): PTH pad 4 [unconnected-(ESP32C3-GPIO4-Pad4)] of ESP32C3
+    @(119.5500 mm, 64.3000 mm): Footprint SSD1306
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(108.3200 mm, 58.7800 mm): PTH pad 5 [/I2C_SCL] of ESP32C3
+    @(119.5500 mm, 64.3000 mm): Footprint SSD1306
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(110.8600 mm, 58.7800 mm): PTH pad 6 [/I2C_SDA] of ESP32C3
+    @(119.5500 mm, 64.3000 mm): Footprint SSD1306
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(113.4000 mm, 58.7800 mm): PTH pad 7 [unconnected-(ESP32C3-GPIO7-Pad7)] of ESP32C3
+    @(119.5500 mm, 64.3000 mm): Footprint SSD1306
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(115.9400 mm, 58.7800 mm): PTH pad 8 [unconnected-(ESP32C3-GPIO8-Pad8)] of ESP32C3
+    @(119.5500 mm, 64.3000 mm): Footprint SSD1306
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(118.4800 mm, 58.7800 mm): PTH pad 9 [unconnected-(ESP32C3-GPIO9-Pad9)] of ESP32C3
+    @(119.5500 mm, 64.3000 mm): Footprint SSD1306
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(121.0200 mm, 58.7800 mm): PTH pad 10 [unconnected-(ESP32C3-GPIO10-Pad10)] of ESP32C3
+    @(119.5500 mm, 64.3000 mm): Footprint SSD1306
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(123.5600 mm, 58.7800 mm): PTH pad 20 [unconnected-(ESP32C3-GPIO20-Pad20)] of ESP32C3
+    @(119.5500 mm, 64.3000 mm): Footprint SSD1306
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(126.1000 mm, 58.7800 mm): PTH pad 21 [unconnected-(ESP32C3-GPIO21-Pad21)] of ESP32C3
+    @(119.5500 mm, 64.3000 mm): Footprint SSD1306
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **
