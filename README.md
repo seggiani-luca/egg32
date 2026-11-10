@@ -7,10 +7,10 @@ Originally designed as an anniversary gift (complete with secret romantic silksc
 > I am a computer engineer, not an electrical one.
 > I genuinely don't know what I'm doing on the EE side of things. If you open the KiCad project you might throw up:
 > - KiCad DRC throws 18 courtyard errors because the OLED display on the front is stacked directly over the ESP32-C3 SuperMini;
-> - Power is just raw 5V/GND piped through a header pin.
+> - Power is just raw 5V/GND piped through a header pin;
 > - Likely 1000 other things I'm not trained enough to notice.
 >
-> Yet, it works. So feel free to take this design, tinker with it, improve it, and don't sue me if it explodes a battery. First thing that comes to mind is to improve the power management side of things, likely a good project do myself but if somone wants to take a crack at it go for it! Also someone might want to solder the ESP32-C3 directly to the main board, and not use an external MCU. 
+> Yet, it works. So feel free to take this design, tinker with it, improve it, and don't sue me if it explodes a battery. First thing that comes to mind is to improve the power management side of things, likely a good project do myself but if somone wants to take a crack at it go for it! Also someone might want to solder the ESP32-C3 directly to the main board, and not use an external MCU. Have fun with the glue logic.
 
 ## Features 
 
@@ -68,11 +68,12 @@ No proprietary software was used in the making of this project:
 
 Again, this was my first experience with some of these tools.
 The only thing I'm 60% sure of being correct is the C code, and even that was written quickly in a couple of weeks.
+Comments are available, and the code complexity is low enough to just start phreaking with it to add features. 
 
 ## Building 
 
 ### 1. Prerequisites
-- **ESP-IDF v5.x** installed and configured in your shell environment.
+- **ESP-IDF v5.x** installed and configured in your shell environment. If you're hardcore go with the command line (see [here](https://docs.espressif.com/projects/esp-idf/en/latest/esp32c3/get-started/linux-macos-start-project.html#activate-using-eim-cli)), otherwise try the Arduino IDE? Didn't really try it, hit me with a mail or an issue if you get it to work on any other platforms or have problems. 
 - USB-C cable to connect the ESP32-C3 SuperMini.
 
 ### 2. Build and Flash
