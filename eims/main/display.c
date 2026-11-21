@@ -1,4 +1,5 @@
 #include "include/display.h"
+
 #include "driver/i2c_master.h"
 #include "esp_err.h"
 #include "esp_lcd_panel_dev.h"
@@ -6,6 +7,7 @@
 #include "esp_lcd_panel_ops.h"
 #include "esp_lcd_panel_ssd1306.h"
 #include "esp_log.h"
+
 #include <stdarg.h>
 #include <stdio.h>
 #include <string.h>
@@ -15,7 +17,7 @@
 // display framebuffer
 static uint8_t fbuf[LCD_BUF_SIZE];
 
-// I2C bus and display panel handles
+// i2c bus and display panel handles
 static i2c_master_bus_handle_t i2c_bus = NULL;
 static esp_lcd_panel_io_handle_t io_handle = NULL;
 static esp_lcd_panel_handle_t panel_handle = NULL;
@@ -53,8 +55,7 @@ void display_init(void) {
 		.height = LCD_V_RES,
 	};
 	panel_config.vendor_config = &ssd1306_config;
-	ESP_ERROR_CHECK(
-		esp_lcd_new_panel_ssd1306(io_handle, &panel_config, &panel_handle));
+	ESP_ERROR_CHECK(esp_lcd_new_panel_ssd1306(io_handle, &panel_config, &panel_handle));
 	ESP_ERROR_CHECK(esp_lcd_panel_reset(panel_handle));
 	ESP_ERROR_CHECK(esp_lcd_panel_init(panel_handle));
 	ESP_ERROR_CHECK(esp_lcd_panel_disp_on_off(panel_handle, true));
@@ -65,53 +66,62 @@ void display_init(void) {
 }
 
 void display_off(void) {
-	if (!i2c_bus)
-		return;
+	if (!i2c_bus) return;
 	ESP_ERROR_CHECK(esp_lcd_panel_disp_on_off(panel_handle, false));
 }
 
-void display_clear(uint8_t byte) { memset(fbuf, byte, LCD_BUF_SIZE); }
-
-void display_flush(void) {
-	ESP_ERROR_CHECK(esp_lcd_panel_draw_bitmap(panel_handle, 0, 0, LCD_H_RES,
-											  LCD_V_RES, fbuf));
+void display_clear(uint8_t byte) {
+	memset(fbuf, byte, LCD_BUF_SIZE);
 }
 
-void display_cell(int x, int y, int u, int v, int w, int h) {
-	// check cell alignment (must align to byte boundaries on vertical axis)
-	if ((v | y | h) & (ATLAS_CELL_SIZE - 1)) {
-		return;
-	}
+void display_flush(void) {
+	ESP_ERROR_CHECK(esp_lcd_panel_draw_bitmap(
+		panel_handle,
+		0, 0,
+		LCD_H_RES, LCD_V_RES,
+		fbuf
+	));
+}
 
-	for (int j = 0; j < h / 8; j++) {
+void display_cell(
+	int x, int y,
+	int u, int v,
+	int w, int h
+) {
+	// blit sprite from bit-packed atlas with 1-bit alpha transparency
+	for (int j = 0; j < h; j++) {
 		for (int i = 0; i < w; i++) {
 			int sx = u + i;
-			int sy = v / 8 + j;
-			int dx = x + i;
-			int dy = y / 8 + j;
+			int sy = v + j;
 
-			// bounds check, allowing partial off-screen draws
-			if (sx < 0 || sx >= ATLAS_WIDTH || sy < 0 ||
-				sy >= ATLAS_HEIGHT / 8 || dx < 0 || dx >= LCD_H_RES || dy < 0 ||
-				dy >= LCD_V_RES / 8) {
+			int dx = x + i;
+			int dy = y + j;
+
+			if (sx < 0 || sx >= ATLAS_WIDTH || sy < 0 || sy >= ATLAS_HEIGHT ||
+				dx < 0 || dx >= LCD_H_RES || dy < 0 || dy >= LCD_V_RES) {
 				continue;
 			}
 
-			// clip properly
-			int src = sy * ATLAS_WIDTH + sx;
-			int dst = dy * LCD_H_RES + dx;
+			// atlas and fbuf are arranged in 8-pixel vertical pages
+			int src = (sy / 8) * ATLAS_WIDTH + sx;
+			int src_bit = sy % 8;
 
-			uint8_t color = atlas_color[src];
-			uint8_t alpha = atlas_alpha[src];
+			int dst = (dy / 8) * LCD_H_RES + dx;
+			int dst_bit = dy % 8;
 
-			fbuf[dst] = (fbuf[dst] & ~alpha) | (color & alpha);
+			uint8_t pixel = (atlas_color[src] >> src_bit) & 1;
+			uint8_t alpha = (atlas_alpha[src] >> src_bit) & 1;
+			uint8_t mask = (uint8_t)(1 << dst_bit);
+
+			// composite pixel onto framebuffer when alpha is 1
+			fbuf[dst] = (fbuf[dst] & ~((uint8_t)(mask * alpha))) |
+						((uint8_t)(mask * pixel * alpha));
 		}
 	}
 }
 
 void display_text(int x, int y, const char *fmt, ...) {
-	char buf[17]; // max 16 chars fit across 128px screen (16 * 8px) + null
-				  // terminator
+	char buf[17]; // max 16 chars fit across 128px screen (16 * 8px) + null terminator
 
 	va_list args;
 	va_start(args, fmt);
@@ -132,6 +142,10 @@ void display_text(int x, int y, const char *fmt, ...) {
 
 		int sx = (c % CHARS_PER_ROW) * GLYPH_WIDTH;
 		int sy = (c / CHARS_PER_ROW) * GLYPH_HEIGHT;
-		display_cell(x + i * GLYPH_WIDTH, y, sx, sy, GLYPH_WIDTH, GLYPH_HEIGHT);
+		display_cell(
+			x + i * GLYPH_WIDTH, y,
+			sx, sy,
+			GLYPH_WIDTH, GLYPH_HEIGHT
+		);
 	}
 }

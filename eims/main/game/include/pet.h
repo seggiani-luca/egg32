@@ -3,6 +3,7 @@
 
 #include "item.h"
 #include "menu.h"
+
 #include <stdint.h>
 
 // furniture set for room
@@ -32,7 +33,7 @@ extern furniture_set *furniture_sets[NUM_FURNITURE_SETS];
 #define PET_STAT_MAX 100
 
 // statistic precision multiplier to allow slow decay from real-time delta (ms)
-#define PET_STAT_MULTI 100
+#define PET_STAT_MULTI 10000
 
 // personality types defining stat decay rates and thresholds
 typedef enum {
@@ -114,5 +115,8 @@ int pet_shower(pet *p, shower_item *shower);
 
 // get reaction to kisses
 const char *get_kiss_reaction(pet *p, uint32_t kiss_count);
+
+// quick pet status line
+const char *get_pet_status_line(pet *p);
 
 #endif // PET_H

@@ -13,6 +13,7 @@ idf_component_register(
 		"game/item.c"
 		"game/serial.c"
 		"game/minigame.c"
+		"game/event.c"
 	INCLUDE_DIRS
 		"."
 		"game"

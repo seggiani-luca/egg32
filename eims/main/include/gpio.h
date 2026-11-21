@@ -4,9 +4,9 @@
 #include "driver/gpio.h"
 
 // button pin definitions
-#define BUTTON_A_PIN GPIO_NUM_3 // A button (leftmost)
-#define BUTTON_B_PIN GPIO_NUM_1 // B button (middle)
-#define BUTTON_C_PIN GPIO_NUM_0 // C button (rightmost)
+#define BUTTON_A_PIN GPIO_NUM_3 // a button (leftmost)
+#define BUTTON_B_PIN GPIO_NUM_1 // b button (middle)
+#define BUTTON_C_PIN GPIO_NUM_0 // c button (rightmost)
 
 // initializes gpio pins
 void gpio_init(void);

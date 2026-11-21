@@ -13,6 +13,7 @@ if h % 8 != 0:
 s_w = 128
 s_h = 64
 
+# create mockup
 img = Image.new("RGB", (s_w, s_h), "#000000")
 
 def display_text(x, y, text):

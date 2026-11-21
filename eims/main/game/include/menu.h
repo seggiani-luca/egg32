@@ -1,7 +1,9 @@
 #ifndef MENU_H
 #define MENU_H
 
-#include "include/state.h"
+#include "input.h"
+#include "state.h"
+
 #include <stddef.h>
 
 // visual menu item description with atlas icon coordinates
@@ -16,7 +18,7 @@ typedef struct {
 	game_func func;
 } game_option;
 
-// number of primary menu options (multiple 4 is cleaner)
+// number of primary menu options (multiple of 4 is cleaner for pagination)
 #define NUM_GAME_OPTIONS 8
 
 // primary game options table
@@ -41,31 +43,36 @@ extern setting_option setting_options[NUM_SET_OPTIONS];
 typedef struct {
 	const char *name;
 	game_func target;
+	const char *tag;
+	int unlocked;
 } minigame_option;
 
 // number of minigames
-#define NUM_MINIGAMES 4
+#define NUM_MINIGAMES 2
 
 // minigame table
 extern minigame_option minigame_options[NUM_MINIGAMES];
 
 // main base gameplay loop state function
-int base_game_func(uint64_t frame, uint64_t rtc_delta, int a, int b, int c);
+int base_game_func(uint64_t frame, uint64_t rtc_delta, const game_input *in);
 
 // sub-state game functions
-int eat_game_func(uint64_t, uint64_t, int, int, int);
-int shower_game_func(uint64_t, uint64_t, int, int, int);
-int kiss_game_func(uint64_t, uint64_t, int, int, int);
-int play_game_func(uint64_t, uint64_t, int, int, int);
-int sleep_game_func(uint64_t, uint64_t, int, int, int);
-int bluetooth_game_func(uint64_t, uint64_t, int, int, int);
-int stats_game_func(uint64_t, uint64_t, int, int, int);
-int options_game_func(uint64_t, uint64_t, int, int, int);
-int furniture_game_func(uint64_t, uint64_t, int, int, int);
+int eat_game_func(uint64_t frame, uint64_t rtc_delta, const game_input *in);
+int shower_game_func(uint64_t frame, uint64_t rtc_delta, const game_input *in);
+int kiss_game_func(uint64_t frame, uint64_t rtc_delta, const game_input *in);
+int play_game_func(uint64_t frame, uint64_t rtc_delta, const game_input *in);
+int sleep_game_func(uint64_t frame, uint64_t rtc_delta, const game_input *in);
+int bluetooth_game_func(uint64_t frame, uint64_t rtc_delta,
+						const game_input *in);
+int stats_game_func(uint64_t frame, uint64_t rtc_delta, const game_input *in);
+int options_game_func(uint64_t frame, uint64_t rtc_delta, const game_input *in);
+int furniture_game_func(uint64_t frame, uint64_t rtc_delta,
+						const game_input *in);
 
 // special initialization and info states
-int sure_first_setup_func(uint64_t, uint64_t, int, int, int);
-int first_setup_func(uint64_t, uint64_t, int, int, int);
-int credits_func(uint64_t, uint64_t, int, int, int);
+int sure_first_setup_func(uint64_t frame, uint64_t rtc_delta,
+						  const game_input *in);
+int first_setup_func(uint64_t frame, uint64_t rtc_delta, const game_input *in);
+int credits_func(uint64_t frame, uint64_t rtc_delta, const game_input *in);
 
 #endif // MENU_H

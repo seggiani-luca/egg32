@@ -4,7 +4,7 @@
 // general item
 typedef struct {
 	const char *name; // name of item
-	int u, v;		  // cell coordinates in sprite atlas
+	int u, v;         // cell coordinates in sprite atlas
 } item;
 
 // edible item
@@ -16,8 +16,8 @@ typedef struct {
 // number of edible items
 #define NUM_EDIBLE_ITEMS 32
 
-// edible item table
-extern edible_item edible_items[NUM_EDIBLE_ITEMS];
+// default edible item table
+extern edible_item def_edible_items[NUM_EDIBLE_ITEMS];
 
 // shower item
 typedef struct {
@@ -28,8 +28,8 @@ typedef struct {
 // number of shower items
 #define NUM_SHOWER_ITEMS 16
 
-// shower item table
-extern shower_item shower_items[NUM_SHOWER_ITEMS];
+// default shower item table
+extern shower_item def_shower_items[NUM_SHOWER_ITEMS];
 
 // furniture item
 typedef struct {
@@ -43,7 +43,12 @@ typedef struct {
 // number of furniture items
 #define NUM_FURNITURE_ITEMS 11
 
-// furniture item table
-extern furniture_item furniture_items[NUM_FURNITURE_ITEMS];
+// default furniture item table
+extern furniture_item def_furniture_items[NUM_FURNITURE_ITEMS];
 
-#endif
+// helper for item name (assuming base item overload)
+inline const char *get_item_name(const void *p) {
+	return ((const edible_item *)p)->base.name;
+}
+
+#endif // ITEM_H

@@ -1,9 +1,10 @@
-#include "include/state.h"
+#include "state.h"
+#include "animation.h"
+#include "include/display.h"
+#include "menu.h"
+
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
-#include "include/animation.h"
-#include "include/display.h"
-#include "include/menu.h"
 
 game_func cur_game_func = base_game_func;
 
@@ -20,6 +21,7 @@ void exit_game_func(void) {
 	display_flush();
 	vTaskDelay(pdMS_TO_TICKS(TRANS_TIME));
 
+	anim_stop_walk();
 	cur_game_func = base_game_func;
 
 	// reset pet animation to base mood

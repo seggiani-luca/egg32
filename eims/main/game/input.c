@@ -1,4 +1,4 @@
-#include "include/input.h"
+#include "input.h"
 #include "include/gpio.h"
 
 // previous button levels for edge detection
@@ -7,8 +7,7 @@ static int lastB = 0;
 static int lastC = 0;
 
 void input_poll(game_input *input) {
-	if (!input)
-		return;
+	if (!input) return;
 
 	// sample current button levels
 	int curA = gpio_get_pin(BUTTON_A_PIN);

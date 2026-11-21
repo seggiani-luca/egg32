@@ -13,13 +13,14 @@
 #include <stdint.h>
 
 /* system messages */
+
 #define AWAKE_MSG " ~ Buongiorno ~ "
 #define SLEEP_MSG " ~ Buonanotte ~ "
-#define MSG_TIME 1000
+#define MSG_TIME  1000
 
 /* time counters */
 
-// total accumulated sleep time in RTC memory across timer wakeups
+// total accumulated sleep time in rtc memory across timer wakeups
 RTC_DATA_ATTR int64_t rtc_time = 0;
 
 // timestamp of previous frame
@@ -46,7 +47,7 @@ void app_main(void) {
 	// initialize gpio pins early as they trigger wakeup
 	gpio_init();
 
-	// if woke up via timer, accumulate RTC sleep time and go back to sleep
+	// if woke up via timer, accumulate rtc sleep time and go back to sleep
 	if (cause == CAUSE_TIMER) {
 		rtc_time += SLEEP_TIME;
 		time_deep_sleep();

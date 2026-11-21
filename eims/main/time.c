@@ -1,10 +1,13 @@
 #include "include/time.h"
+#include "include/display.h"
+
 #include "esp_log.h"
 #include "esp_sleep.h"
 #include "esp_timer.h"
-#include "include/display.h"
 
-int64_t time(void) { return esp_timer_get_time(); }
+int64_t time(void) {
+	return esp_timer_get_time();
+}
 
 void time_deep_sleep(void) {
 	ESP_LOGI("sleep", "going into deep sleep");

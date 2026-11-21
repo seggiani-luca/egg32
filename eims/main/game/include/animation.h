@@ -5,7 +5,7 @@
 
 // single animation step
 typedef struct {
-	int u, v;	// cell coordinates in atlas
+	int u, v;   // cell coordinates in atlas
 	int frames; // frames to hold step for (0 terminates sequence)
 } anim_step;
 
@@ -50,13 +50,16 @@ int anim_walk_home(void);
 int anim_is_walking(void);
 
 // particle parameters
-#define PARTICLE_FRAMES 15			   // duration of particles in frames
-#define PARTICLE_NUMBER 3			   // number of particles to spawn
+#define PARTICLE_FRAMES           15   // duration of particles in frames
+#define PARTICLE_NUMBER           3    // number of particles to spawn
 #define PARTICLE_WIGGLE_AMPLITUDE 3.0f // amplitude of horizontal wiggle
-#define PARTICLE_WIGGLE_PERIOD 12.0f   // period of horizontal wiggle
+#define PARTICLE_WIGGLE_PERIOD    12.0f// period of horizontal wiggle
 
 // spawn particles
 void anim_particles(int u, int v);
+
+// renders chibi pet sprite
+void animate_chibi_pet(uint64_t frame);
 
 // updates animation timer and renders pet sprite
 void animate_pet(uint64_t frame);

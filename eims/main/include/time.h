@@ -4,21 +4,20 @@
 #include <stdint.h>
 
 // timing constants
-#define FRAME_RATE_HZ 12						 // target framerate
-#define FRAME_PERIOD (1000000LL / FRAME_RATE_HZ) // frame period in microseconds
+#define FRAME_RATE_HZ   12                            // target framerate
+#define FRAME_PERIOD    (1000000LL / FRAME_RATE_HZ)   // frame period in microseconds
 
 // sleep constants
-#define SLEEP_TIMEOUT_S 10 // seconds before idle sleep
-#define SLEEP_TIMEOUT                                                          \
-	(SLEEP_TIMEOUT_S * 1000000LL) // sleep timeout in microseconds
-#define SLEEP_TIME_S 10			  // seconds to sleep per wakeup cycle
-#define SLEEP_TIME (SLEEP_TIME_S * 1000000LL) // sleep duration in microseconds
+#define SLEEP_TIMEOUT_S 60                            // seconds before idle sleep
+#define SLEEP_TIMEOUT   (SLEEP_TIMEOUT_S * 1000000LL) // sleep timeout in microseconds
+#define SLEEP_TIME_S    10                            // seconds to sleep per wakeup cycle
+#define SLEEP_TIME      (SLEEP_TIME_S * 1000000LL)    // sleep duration in microseconds
 
 // awake causes
 typedef enum {
-	CAUSE_GPIO,	 // waken by GPIO button press
+	CAUSE_GPIO,  // waken by GPIO button press
 	CAUSE_TIMER, // waken by RTC timer
-	CAUSE_NONE	 // normal boot or reset
+	CAUSE_NONE   // normal boot or reset
 } awake_cause;
 
 // gets current monotonic time in microseconds

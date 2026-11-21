@@ -1,5 +1,7 @@
-#include "include/pet.h"
+#include "pet.h"
+
 #include "esp_random.h"
+
 #include <stdio.h>
 
 furniture_set furniture_living = {
@@ -298,12 +300,22 @@ const char *get_kiss_reaction(pet *p, uint32_t kiss_count) {
 	uint32_t variation;
 
 	if (category == KISS_NORMAL) {
-		// Five progression levels, each lasting three kisses.
+		// five progression levels, each lasting three kisses
 		variation = ((kiss_count - 1) / 3) % KISS_REACTION_COUNT;
 	} else {
-		// Three variations for each unmet need.
+		// three variations for each unmet need
 		variation = esp_random() % KISS_VARIATIONS;
 	}
 
 	return kiss_reactions[p->pers][category][variation];
+}
+
+const char *get_pet_status_line(pet *p) {
+	if (pet_is_sleepy(p))
+		return "Voglio dormire...";
+	if (pet_is_hungry(p))
+		return "Ho fame!";
+	if (pet_is_dirty(p))
+		return "Che puzza!";
+	return "Tutto bene :)";
 }
