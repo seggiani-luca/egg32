@@ -1,0 +1,890 @@
+\documentclass[11pt,openany]{book}
+\usepackage[
+	paperwidth=105mm,
+	paperheight=105mm,
+	inner=13mm,
+	outer=10mm,
+	top=8mm,
+	bottom=16mm
+]{geometry}
+
+\usepackage{txfonts}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc,shapes}
+\usepackage{pagecolor}
+\usepackage{eso-pic}
+\usepackage{keyval}
+\usepackage{ragged2e}
+\usepackage{microtype}
+\usepackage[french,italian]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\frenchspacing
+
+\definecolor{eggaccent}{HTML}{ffafcc}
+\definecolor{egggray}{HTML}{f2e9e4}
+\definecolor{eggbrown}{HTML}{c9ada7}
+\definecolor{eggdark}{HTML}{22223b}
+\definecolor{eggscreen}{HTML}{151624}
+\definecolor{eggtext}{HTML}{ffffff}
+\definecolor{egghint}{HTML}{a2d2ff}
+\definecolor{eggyellow}{HTML}{fff3b0}
+
+\pagecolor{egggray}
+
+\newcommand{\eggpattern}{%
+    \AddToShipoutPictureBG{%
+        \begin{tikzpicture}[remember picture,overlay]
+            \foreach \x in {7,50,...,97} {
+                \foreach \y in {7,50,...,97} {
+                    \pgfmathtruncatemacro{\kind}{mod(\x+\y,2)}
+                    \ifnum\kind=0
+                        \node[
+                            text=eggbrown!40,
+                            scale=2
+                        ] at ([xshift=\x mm,yshift=\y mm]current page.south west)
+                        {$\varheartsuit$};
+                    \else
+                        \node[
+                            star,
+                            star points=8,
+                            star point ratio=0.5,
+                            draw=eggbrown!40,
+                            fill=eggbrown!40,
+                            minimum size=5mm,
+                            inner sep=0pt
+                        ] at ([xshift=\x mm,yshift=\y mm]current page.south west) {};
+                    \fi
+                }
+            }
+        \end{tikzpicture}%
+    }%
+}
+
+\eggpattern
+
+\color{eggdark}
+
+\usepackage[scaled]{helvet}
+\usepackage{lmodern}
+\renewcommand{\rmdefault}{phv}
+\renewcommand{\sfdefault}{phv}
+\renewcommand{\ttdefault}{lmtt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.2pt}
+
+\usepackage[none]{hyphenat}
+
+\usepackage{hyperref}
+
+\newcommand{\manualheader}[1]{%
+	\begingroup
+	\noindent
+	\vspace{1.2mm}%
+	{\fontsize{14}{16}\selectfont\bfseries\color{eggdark} #1}\par
+	\begin{tikzpicture}
+		\draw[
+			eggaccent,
+			line width=1.5pt,
+			line cap=round
+		]
+		(0,0)
+		.. controls (0.25\textwidth,0.8mm) and (0.4\textwidth,-0.5mm) ..
+		(0.65\textwidth,0.3mm)
+		.. controls (0.8\textwidth,1mm) and (0.9\textwidth,-0.6mm) ..
+		(\textwidth,0);
+	\end{tikzpicture}
+	\par
+	\vspace{2.5mm}%
+	\endgroup
+}
+
+\newcommand{\manualsubheader}[1]{%
+	\begingroup
+	\noindent
+	\vspace{-5.5mm}%
+	\vspace{1.2mm}%
+	{\fontsize{12}{14}\selectfont\bfseries\color{eggdark} #1}\par
+	\vspace{8.5mm}%
+	\endgroup
+}
+
+\tikzset{
+    pageflower/.pic={
+        \pgfmathrandominteger{\flowerangle}{0}{359}
+        \begin{scope}[rotate=\flowerangle]
+            \foreach \x/\y in {
+                0/12pt, 0/-11pt,
+                11pt/0, -10pt/0,
+                -7pt/8pt, 7pt/8pt,
+                -8pt/-9pt, 8pt/-8pt
+            } {
+                \node[
+                    circle,
+                    draw=eggaccent,
+                    fill=white,
+                    line width=0.5pt,
+                    minimum size=6mm,
+                    inner sep=0pt
+                ] at (\x,\y) {};
+            }
+            \node[
+                circle,
+                draw=eggaccent,
+                fill=eggyellow,
+                line width=1pt,
+                minimum size=9mm,
+                inner sep=0pt
+            ] {\scriptsize\bfseries\color{eggdark}\thepage};
+        \end{scope}
+    }
+}
+
+\newcommand{\manualpagenumber}{%
+	\ifnum\value{page}>1
+		\ifnum\value{page}<24
+			\AddToShipoutPictureFG*{%
+				\AtPageLowerLeft{%
+					\ifodd\value{page}
+					    \put(252,11){\begin{tikzpicture}\pic {pageflower};\end{tikzpicture}}
+					\else
+					    \put(8,11){\begin{tikzpicture}\pic {pageflower};\end{tikzpicture}}
+					\fi
+				}%
+			}%
+		\fi
+	\fi
+}
+
+\newcommand{\btnA}{\tikz[baseline=-0.7ex]\node[
+	circle,
+	draw=eggdark,
+	fill=eggaccent!45,
+	line width=0.6pt,
+	inner sep=0.5pt,
+	minimum size=3.5mm
+]{\fontsize{5.5}{6.5}\selectfont\bfseries\color{eggdark}A};}
+\newcommand{\btnB}{\tikz[baseline=-0.7ex]\node[
+	circle,
+	draw=eggdark,
+	fill=eggaccent!45,
+	line width=0.6pt,
+	inner sep=0.5pt,
+	minimum size=3.5mm
+]{\fontsize{5.5}{6.5}\selectfont\bfseries\color{eggdark}B};}
+\newcommand{\btnC}{\tikz[baseline=-0.7ex]\node[
+	circle,
+	draw=eggdark,
+	fill=eggaccent!45,
+	line width=0.6pt,
+	inner sep=0.5pt,
+	minimum size=3.5mm
+]{\fontsize{5.5}{6.5}\selectfont\bfseries\color{eggdark}C};}
+
+\newcommand{\tipbox}[2]{%
+	\begin{center}%
+	\vspace{-2.5mm}%
+	\begin{tikzpicture}%
+		\node[
+			draw=eggaccent,
+			fill=white,
+			rounded corners=2pt,
+			line width=0.8pt,
+			inner sep=3pt,
+			text width=0.92\linewidth
+		] {%
+			{\fontsize{8}{8}\selectfont\bfseries\color{eggaccent!80!eggdark}
+			#1\hfill$\varheartsuit$}\par
+			\vspace{-2mm}
+			{\color{eggaccent!50}\rule{\linewidth}{0.3pt}}\par
+			{\fontsize{8}{8}\selectfont\color{eggdark} #2}%
+		};%
+	\end{tikzpicture}%
+	\vspace{-2.5mm}%
+	\end{center}%
+}
+
+\newcommand{\screenblock}[2]{%
+\noindent
+\begin{minipage}[t]{0.67\textwidth}
+	\vspace{0pt}
+	\RaggedRight
+	#2
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.30\textwidth}
+	\vspace{0pt}
+	\centering
+	\vspace{-4mm}
+	\begin{tikzpicture}
+		\node[
+			rounded corners=2.5mm,
+			fill=black,
+			inner sep=1.5mm
+		] {
+			\includegraphics[width=0.8\linewidth]{#1}
+		};
+	\end{tikzpicture}
+\end{minipage}\par
+\vspace{1.5mm}%
+}
+
+\makeatletter
+\define@key{manualpage}{header}{\def\mp@header{#1}}
+\define@key{manualpage}{subheader}{\def\mp@subheader{#1}}
+\define@key{manualpage}{image}{\def\mp@image{#1}}
+\define@key{manualpage}{side}{\def\mp@side{#1}}
+
+\newenvironment{manualpage}[1][]
+{
+	\def\mp@header{}
+	\def\mp@subheader{}
+	\def\mp@image{}
+	\def\mp@side{left}
+	\setkeys{manualpage}{#1}
+
+	\clearpage
+	\thispagestyle{empty}
+	\manualpagenumber
+
+	\noindent
+	\RaggedRight
+
+	\ifx\mp@header\empty
+	\else
+		\manualheader{\mp@header}
+	\fi
+	
+	\ifx\mp@subheader\empty
+	\else
+		\manualsubheader{\mp@subheader}
+	\fi
+
+	\ifx\mp@image\empty
+	\else
+		\begin{minipage}[t]{0.44\textwidth}
+			\vspace{0pt}
+			\includegraphics[width=\linewidth]{\mp@image}
+		\end{minipage}%
+		\hfill
+		\begin{minipage}[t]{0.51\textwidth}
+			\vspace{0pt}
+			\RaggedRight
+	\fi
+}
+{
+	\ifx\mp@image\empty
+	\else
+		\end{minipage}
+	\fi
+	\par
+	\clearpage
+}
+\makeatother
+
+\title{Manuale di \textbf{egg32}}
+\author{Luca Seggiani}
+
+\begin{document}
+\fontsize{10}{11}\selectfont
+
+\begin{manualpage}
+	[
+		header={Manuale di \textbf{egg32}},
+		subheader={2026 - Luca Seggiani},
+		image={../figures/full_view.png}
+	]
+
+	\vspace{10mm}
+
+	Un clone del Tamagotchi tascabile e open source, completamente hackerabile.
+
+	\vspace{10mm}
+
+	Fatto per \textbf{Habiba} $\varheartsuit$.
+\end{manualpage}
+
+
+\begin{manualpage}[
+		header={Introduzione}
+	]
+	Un clone del Tamagotchi tascabile e open source, basato su un microcontrollore ESP32-C3 SuperMini e un display OLED con interfaccia SSD1306.
+
+	\vspace{1.5mm}
+
+	Pensato per essere completamente hackerabile, senza tanta esperienza.
+	L'alloggiamento si chiude a scatto, puoi aprirlo e controllare i circuiti interni.
+	Dalla porta seriale si può riprogrammare il controllore.
+
+	\tipbox{CONSIGLIO DI LUCA}{\textbf{egg32} è fatto per essere portato in giro. Aggancialo allo zaino o al portachiavi usando l'anello sul guscio superiore!
+
+		Poi se si rompe chiamami che vediamo di sistemarlo...}
+\end{manualpage}
+
+
+\begin{manualpage}[
+		header={Indice Generale}
+	]
+	{\fontsize{8}{8}\selectfont
+		\begin{minipage}[t]{0.48\textwidth}
+
+			\textbf{1. Primi Passi}\par
+			\vspace{1mm}
+
+			Anatomia di \textbf{egg32} \dotfill 4\par
+			Controlli di gioco \dotfill 5\par
+			Prima accensione \dotfill 6\par
+			Le 5 Personalità \dotfill 7\par
+
+			\vspace{2mm}
+			\textbf{2. Vita Quotidiana}\par
+			\vspace{1mm}
+
+			Le statistiche \dotfill 8\par
+			Sonno profondo \dotfill 9\par
+			Il salotto \dotfill 10\par
+
+			\vspace{2mm}
+			\textbf{3. La Cura}\par
+			\vspace{1mm}
+
+			La cucina \dotfill 11\par
+			Il menù \dotfill 12\par
+			Il bagno \dotfill 13\par
+			Il beauty case \dotfill 14\par
+			Il letto \dotfill 15\par
+
+		\end{minipage}%
+		\hfill
+		\begin{minipage}[t]{0.48\textwidth}
+
+			\textbf{4. Svago \& Casa}\par
+			\vspace{1mm}
+
+			Arredo \dotfill 16\par
+			Bacini \dotfill 17\par
+			Minigiochi \dotfill 18\par
+
+			\vspace{2mm}
+			\textbf{5. Sistema \& Hack}\par
+			\vspace{1mm}
+
+			Statistiche \dotfill 19\par
+			Opzioni \dotfill 20\par
+			Hacking: Firmware \dotfill 21\par
+			Hacking: Grafica \dotfill 22\par
+			Note \dotfill 23\par
+
+		\end{minipage}
+	}
+\end{manualpage}
+
+
+\begin{manualpage}[
+		header={Anatomia di \textbf{egg32}},
+		image={../figures/button_view.png}
+	]
+	{\fontsize{8}{8}\selectfont
+		\textbf{Display OLED}:\\
+		Display da 0.96'' (128$\times$64 pixel) bicromatico I2C.
+
+		\tipbox{CONSIGLIO DI LUCA}{Le prime 16 righe del display sono gialle, le ultime 48 sono blu. Usale per avere effetti bicolore!}
+
+		\vspace{2.5mm}
+		\textbf{Pulsanti A, B, C}:\\
+		Tre pulsanti frontali per navigare e interagire.
+
+		\vspace{2.5mm}
+		\textbf{Anello Portachiavi}:\\
+		Integrato nell'alloggiamento per portarlo sempre con te.
+
+		\vspace{2.5mm}
+		\textbf{Porta USB-C}:\\
+		Sul lato: per programmarlo.
+	}
+\end{manualpage}
+
+
+\begin{manualpage}[
+		header={Controlli di gioco}
+	]
+	Tutte le azioni in \textbf{egg32} si eseguono coi tre pulsanti.
+
+	Il primo menu è sempre il \textbf{salotto}.
+	Dal salotto si accede alle \textbf{funzioni}, che sono menù da cui puoi selezionare più \textbf{opzioni}.
+
+	\vspace{2mm}
+
+	\btnA\ \textbf{Pulsante A (Sinistra)}:
+	\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+		\item \textit{Salotto}: sposta il cursore a sinistra.
+		\item \textit{Funzione}: esci / torna indietro.
+	\end{itemize}
+
+	\btnB\ \textbf{Pulsante B (Centro)}:
+	\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+		\item \textit{Salotto}: seleziona una funzione.
+		\item \textit{Funzione}: seleziona un opzione.
+	\end{itemize}
+
+	\btnC\ \textbf{Pulsante C (Destra)}:
+	\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+		\item \textit{Salotto}: sposta il cursore a destra.
+		\item \textit{Funzioni}: sfoglia le opzioni.
+	\end{itemize}
+
+	Eventuali eccezioni sono riportate in seguito.
+
+\end{manualpage}
+
+
+\begin{manualpage}
+	[
+		header={Prima accensione}
+	]
+	\screenblock{../figures/wizard_screen.png}{Alla prima accensione verrai accolto da uno wizard di creazione guidata:}
+
+	\textbf{1. Benvenuto}: Premi \btnB\ per cominciare.
+
+	\textbf{2. Scegliere il Nome}:
+	\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+		\item Premi \btnC\ per cambiare la lettera evidenziata dal cursore (alfabeto A--Z, a--z, 0--9).
+		\item Premi \btnA\ per confermare il carattere e passare alla casella successiva (fino a 16 caratteri).
+		\item Premi \btnB\ per confermare il nome definitivo.
+	\end{itemize}
+
+	\textbf{3. Scegliere la Personalità}:
+	Scorri le 5 personalità con \btnA\ e \btnC, poi conferma con \btnB.
+
+	\textbf{4. Conferma}: Premi \btnB\ e il tuo pet prenderà vita!
+\end{manualpage}
+
+
+\begin{manualpage}[
+		header={Le 5 Personalità}
+	]
+	Ogni pet è un individuo unico con abitudini e ritmi diversi:
+
+	\vspace{2mm}
+
+	{\fontsize{8}{8}\selectfont
+		\textbf{Trasandato} (\textit{Scruffy}):
+		Un pigrone goloso! Ha sempre appetito, si sporca velocemente e adora fare lunghi sonnellini.
+
+		\vspace{0.8mm}
+		\textbf{Schizzinoso} (\textit{Fussy}):
+		Un vero esteta. Odia essere sporco e lo fa notare subito con grandi lamentele. Mangia solo se ha fame davvero.
+
+		\vspace{0.8mm}
+		\textbf{Timido} (\textit{Timid}):
+		Sensibile e discreto. Si intimidisce facilmente, si commuove con le coccole e tende a stancarsi presto.
+
+		\vspace{0.8mm}
+		\textbf{Educato} (\textit{Polite}):
+		Pacato e gentile. Ringrazia sempre con un sorriso, ha un metabolismo bilanciato ed è facilissimo da accudire.
+
+		\vspace{0.8mm}
+		\textbf{Litigioso} (\textit{Rowdy}):
+		Un vulcano di energia! Grida in MAIUSCOLO! Divora qualsiasi pasto e non ha mai sonno.
+	}
+
+	\tipbox{CONSIGLIO DI LUCA}{Il carattere influisce sulle statistiche del tuo pet. Impara le sue abitudini per assicurarti che sia sempre al top!}
+\end{manualpage}
+
+
+\begin{manualpage}[
+		header={Le statistiche}
+	]
+	\screenblock{../figures/stats_screen.png}{Per mantenere il pet in salute devi monitorare tre statistiche fondamentali:}
+
+	\textbf{Fame}:\\
+	Aumenta col passare delle ore. Se supera la soglia d'allarme, il diventerà triste e non vorrà più bacini.
+
+	\vspace{1mm}
+	\textbf{Sporco}:\\
+	Con il tempo il pet si impolvera. Se diventa troppo sporco emanerà cattivo odore e diventerà triste.
+
+	\vspace{1mm}
+	\textbf{Sonno}:\\
+	Rimanere sveglio consuma energia. Quando il sonno scende sotto il limite, inizierà a sbadigliare.
+
+	\vspace{2mm}
+
+	Se tutti i bisogni sono soddisfatti, il pet è \textbf{Felice}. Se anche uno solo è trascurato, diventa \textbf{Triste}!
+\end{manualpage}
+
+
+\begin{manualpage}[
+		header={Sonno profondo}
+	]
+	\textbf{egg32} è progettato per accompagnarti tutto il giorno senza prosciugare la batteria:
+
+	\vspace{2mm}
+
+	\textbf{Modalità sonno profondo}:\\
+	Se non premi alcun pulsante per 10 secondi, il pet va automaticante a dormire. Il microcontrollore entra in modalità a bassissimo consumo energetico.
+
+	A schermo spento, il timer interno (RTC) continua a contare i secondi trascorsi. La fame e lo sporco continuano a salire, ma il sonno scende!
+
+	\vspace{1.2mm}
+	\textbf{Risveglio}:\\
+	Premi un tasto qualsiasi (\btnA, \btnB\ o \btnC): il pet si risveglia il gioco riprende all'istante.
+
+	\vspace{1.2mm}
+
+	\tipbox{CONSIGLIO DI LUCA}{Se vuoi rimboccare le coperte del pet prima che vada a dormire, scegli la funzione \textbf{letto} dal salotto!}
+
+\end{manualpage}
+
+
+\begin{manualpage}[
+		header={Il salotto}
+	]
+	\screenblock{../figures/main_screen.png}{La schermata principale è il \textbf{Salotto} di casa:}
+
+	In alto scorre la barra con le \textbf{8 icone} del menù:
+	\begin{enumerate}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+		\item \textbf{Cibo}: entra in cucina per mangiare.
+		\item \textbf{Doccia}: toeletta e pulizia personale.
+		\item \textbf{Letto}: metti a nanna il pet.
+		\item \textbf{Arredo}: personalizza le 4 stanze.
+		\item \textbf{Bacini}: la stanza delle coccole!
+		\item \textbf{Giochi}: gioca col tuo pet.
+		\item \textbf{Statistiche}: statistiche e diagnosi.
+		\item \textbf{Opzioni}: impostazioni e crediti.
+	\end{enumerate}
+
+	Usa \btnA\ e \btnC\ per spostare il cursore \texttt{[  ]} e premi \btnB\ per confermare. Osserva il pet: mostrerà subito la sua preferenza!
+
+\end{manualpage}
+
+
+\begin{manualpage}[header={La cucina}]
+	\screenblock{../figures/eat_screen.png}{Seleziona l'icona \textbf{Cibo} per accompagnare il tuo pet a tavola in cucina:}
+
+	\vspace{2mm}
+
+	{\fontsize{10}{10}\selectfont
+		\textbf{Come nutrirlo}:
+		\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+			\item In alto compare il nome del cibo selezionato.
+			\item Premi \btnC\ per sfogliare tra i cibi disponibili.
+			\item Premi \btnB\ per servire la pietanza al pet!
+			\item Premi \btnA\ per uscire e tornare al salotto.
+		\end{itemize}
+
+		\vspace{1mm}
+		\textbf{Le reazioni al cibo}:
+		\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+			\item \textit{Affamato}: divora il piatto con cuoricini.
+			\item \textit{Normale}: mangia tranquillo.
+			\item \textit{Sazio}: scuote la testa e rifiuta il cibo.
+		\end{itemize}
+	}
+\end{manualpage}
+
+
+\begin{manualpage}[header={Il menù}]
+	I 32 piatti di \textbf{egg32} e il loro potere saziante:
+
+	\vspace{1mm}
+	{\fontsize{7.5}{8.5}\selectfont
+		\textbf{Primi \& Caldi}:\\
+		P. al sugo (+30) $\cdot$ P. al pesto (+32) $\cdot$ P. al tonno (+35) $\cdot$ P. e fagioli (+38) $\cdot$ Gnocchi (+30) $\cdot$ Brodo (+25) $\cdot$ Ramen (+28) $\cdot$ Bistecca (+40).
+
+		\vspace{1mm}
+		\textbf{Dolci \& Pasticceria}:\\
+		Caramella (+3) $\cdot$ Cioccolatini (+5) $\cdot$ Crostata (+18) $\cdot$ Quiche (+22) $\cdot$ Torta mele (+20) $\cdot$ Cheesecake (+25) $\cdot$ Ciambellone (+18) $\cdot$ Cioccolata (+15).
+
+		\vspace{1mm}
+		\textbf{Frutta Fresca}:\\
+		Limone (+5) $\cdot$ Albicocca (+6) $\cdot$ Pesca (+8) $\cdot$ Ciliegie (+8) $\cdot$ Fragole (+8) $\cdot$ Mela (+10) $\cdot$ Pera (+10) $\cdot$ Arancia (+10) $\cdot$ Banane (+15).
+
+		\vspace{1mm}
+		\textbf{Panetteria \& Bevande}:\\
+		Pane (+12) $\cdot$ Panino (+25) $\cdot$ Tramezzino (+25) $\cdot$ Latte (+12) $\cdot$ Acqua (+0) $\cdot$ Aranciata (+5) $\cdot$ Cola (+5).
+	}
+
+	\tipbox{CONSIGLIO DI LUCA}{I piatti caldi saziano a lungo, mentre frutta e dolci sono ottimi per piccoli spuntini!}
+\end{manualpage}
+
+
+\begin{manualpage}[header={Il bagno}]
+	\screenblock{../figures/shower_screen.png}{Quando il pet è impolverato, seleziona l'icona \textbf{Doccia} per farlo risplendere:}
+
+	{\fontsize{10}{10}\selectfont
+		\textbf{Fare il bagno}:
+		\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+			\item Il pet si posiziona sotto il getto della doccia.
+			\item Premi \btnC\ per sfogliare i prodotti da toeletta.
+			\item Premi \btnB\ per insaponarlo: farà tante bollicine!
+			\item Se era sporco tornerà pulito e felice. Se insisti quando è già pulito, si infastidirà!
+			\item Premi \btnA\ per uscire e tornare al salotto.
+		\end{itemize}
+	}
+
+	\tipbox{CONSIGLIO DI LUCA}{Un pet Schizzinoso si lamenta subito se si sporca, mentre il Trasandato ama il disordine!}
+\end{manualpage}
+
+
+\begin{manualpage}[header={Il beauty case}]
+	I 16 articoli di toeletta di \textbf{egg32} e il loro potere pulente: 
+
+	\vspace{1mm}
+	{\fontsize{7.5}{8.5}\selectfont
+		\textbf{Igiene Fondamentale}:\\
+		Sapone (+35) $\cdot$ Bagnoschiuma (+30) $\cdot$ Bagnodoccia (+28) $\cdot$ Dentifricio (+12) $\cdot$ Spugna (+10) $\cdot$ Asciugamano (+2).
+
+		\vspace{1mm}
+		\textbf{Cura dei Capelli}:\\
+		Shampoo (+24) $\cdot$ Balsamo (+16) $\cdot$ Cuffia (+14) $\cdot$ Pettine (+8) $\cdot$ Maschera (+4).
+
+		\vspace{1mm}
+		\textbf{Profumeria \& Stile}:\\
+		Profumo (+30) $\cdot$ Deodorante (+24) $\cdot$ Crema idratante (+20) $\cdot$ Olio (+15) $\cdot$ Lima (+15).
+	}
+
+
+	\tipbox{CONSIGLIO DI LUCA}{Fra le bollicine è più difficile vedere se il pet è contento!}
+\end{manualpage}
+
+
+\begin{manualpage}[header={Il letto}]
+	\screenblock{../figures/sleep_screen.png}{Quando vedi il tuo pet sbadigliare, accompagnalo nella stanza da notte con l'icona \textbf{Letto}:}
+
+	\vspace{2mm}
+
+	{\fontsize{10}{10}\selectfont
+		\textbf{Mettere a Nanna}:
+		\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+			\item Il pet si posiziona nel al comodo lettone.
+			\item Premi \btnB\ o \btnC: il pet chiuderà gli occhietti ed entrerà in sonno profondo.
+			\item Se invece hai cambiato idea, premi \btnA\ per annullare e tornare a giocare nel salotto.
+		\end{itemize}
+	}
+
+	\tipbox{CONSIGLIO DI LUCA}{Continua a premere \btnB\ o \btnC\ per dare coccole extra!}
+\end{manualpage}
+
+
+\begin{manualpage}[header={Arredo}]
+	Personalizza le 4 stanze del pet con la funzione \textbf{Arredo}! Funziona in tre livelli:
+		\vspace{1mm}
+		\textbf{2. Scegli la Posizione}: Con \btnC\ selezioni lo slot:
+		\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+			\item \texttt{Sx.}: parete sinistra $\cdot$ \texttt{Dx.}: parete destra.
+			\item \texttt{Pav.}: pavimento al centro (lampeggia a schermo!).
+		\end{itemize}
+		Conferma con \btnB.
+
+		\vspace{1mm}
+		\textbf{3. Scegli il Mobile}: Sfoglia gli arredi con \btnC\ e fissa con \btnB:
+		Poltrona, Comò, Tivù, Frigo, Appendiabiti, Lavatrice, Forno, Console, Tappeto tondo, Tappeto rett., Fiori. Premi \btnA\ per risalire di livello.
+	
+		\tipbox{CONSIGLIO DI LUCA}{Manca un mobile che vuoi? Disegnalo e inseriscilo nel firmware (pagina 22)}
+\end{manualpage}
+
+
+\begin{manualpage}[header={Bacini}]
+	Questa schermata è dedicata al puro affetto $\varheartsuit$
+	Premi \btnB\ o \btnC\ per dare un bacio: cuoricini danzeranno sul display!
+
+	\vspace{2mm}
+
+	{\fontsize{10}{10}\selectfont
+		\textbf{Dialoghi Dinamici}:
+		\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+			\item \textit{Bisogni}: Se ha fame, è sporco, o ha sonno te lo ricorderà (``Prima la pappa!'', ``Che puzza!'', ``Ho sonno...'').
+			\item \textit{Progressione}: Ogni 3 baci consecutivi l'affetto cresce con messaggi personalizzati.
+		\end{itemize}
+	}
+	
+	\tipbox{CONSIGLIO DI LUCA}{Usa questa funzione per capire i bisogni del tuo pet, ma non sovraccaricarlo!}
+\end{manualpage}
+
+
+\begin{manualpage}[header={Minigiochi}]
+	\screenblock{../figures/game_screen.png}{Divertiti e allena i riflessi! Seleziona il menù \textbf{Giochi}:}
+
+	{\fontsize{10}{10}\selectfont
+		\textbf{Scegliere il gioco}:
+		\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+			\item Naviga il menu e scegli il gioco che preferisci.
+			\item Una breve spiegazione viene mostrata prima che inizi il gioco.
+			\item Divertiti col tuo pet!.
+		\end{itemize}
+	}
+
+	\tipbox{CONSIGLIO DI LUCA}{Se vuoi modificare il firmware, inizia con l'aggiungere un nuovo gioco!}
+
+	\vspace{1mm}
+
+	\tipbox{CONSIGLIO DI LUCA}{Il record personale resta salvato in memoria. Premi \btnB\ per uscire dal gioco.}
+\end{manualpage}
+
+
+\begin{manualpage}[header={Statistiche}]
+	Vuoi sapere esattamente come sta il tuo pet? Entra in \textbf{Statistiche} e premi \btnC\ per alternare le pagine:
+
+	\vspace{1.5mm}
+	{\fontsize{10}{10}\selectfont
+		\textbf{Pagina 1: Valori Percentuali}
+		\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+			\item \textbf{Fame}: 0\% = sazio, 100\% = affamato.
+			\item \textbf{Sporco}: 0\% = pulito, 100\% = bisognoso di doccia.
+			\item \textbf{Sonno}: 0\% = riposato, 100\% = esausto.
+		\end{itemize}
+
+		\vspace{1.5mm}
+		\textbf{Pagina 2: Scheda Psicologica}
+		\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+			\item Mostra nome, personalità (\textit{timido}, \textit{educato}...) e umore generale (\texttt{felice} o \texttt{triste}).
+			\item \textbf{Diagnosi Rapida}: riassume subito le sue necessità (\texttt{Tutto bene :)}, \texttt{Ha fame!}, \texttt{Che puzza!}, \texttt{Vuole dormire...}).
+		\end{itemize}
+	}
+
+	\vspace{1.5mm}
+	Premi \btnA\ per uscire e tornare al salotto.
+\end{manualpage}
+
+
+\begin{manualpage}[header={Opzioni}]
+	\screenblock{../figures/option_screen.png}{Il menù \textbf{Opzioni} permette di gestire le opzioni di sistema:}
+
+	\vspace{2mm}
+
+	{\fontsize{10}{10}\selectfont
+		\textbf{Reset di Fabbrica Protetto}:\\
+		Se vuoi ricominciare da capo, seleziona "\textbf{reset fabbrica}". Per sicurezza, solo tenendo premuti insieme \btnB\ e \btnC\ la memoria NVS viene cancellata e il chip si riavvia nel wizard iniziale. Premi \btnA\ per annullare.
+
+		\vspace{1.5mm}
+		\textbf{Alimentazione \& Batteria}:
+		Alimenta \textbf{egg32} tramite la porta USB-C a 5V, \textbf{o} con 3 pile AAA nel riquadro posteriore.
+
+				\tipbox{ATTENZIONE}{Rimuovere \textbf{SEMPRE} le batterie prima di collegare il cavo USB-C!!! La scheda non ha diodi di protezione, per cui potresti fondere il dispositivo, o peggio, la porta USB del tuo computer!}
+
+	}
+\end{manualpage}
+
+
+\begin{manualpage}[header={Hacking: Firmware}]
+	\textbf{egg32} è fatto per essere hackerato e migliorato da te!
+
+	\vspace{1mm}
+	{\fontsize{10}{10}\selectfont
+	\textbf{1. Prerequisiti}:\\
+	Installa la toolchain ufficiale \textbf{ESP-IDF v5.x} nel tuo ambiente di sviluppo (Linux, macOS o Windows).
+
+	\vspace{1mm}
+	\textbf{2. Compilazione e Flash}:
+	{\fontsize{8}{8}\selectfont
+	\begin{verbatim}
+cd \textbf{egg32}/eims
+idf.py set-target esp32c3
+idf.py build
+idf.py -p /dev/ttyACM0 flash monitor
+\end{verbatim}
+	}
+
+	\vspace{1mm}
+	\textbf{3. Mappa dei File in \texttt{eims/main/}}:
+	\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+		\item \texttt{\textbf{egg32}.c}: ciclo principale e sleep.
+		\item \texttt{display.c}: driver video I2C per SSD1306.
+		\item \texttt{game/pet.c}: parametri, soglie e logica bisogni.
+		\item \texttt{game/menu.c}: menù, stanze e wizard nascita.
+		\item \texttt{game/minigame.c}: codice dei minigiochi.
+		\item \texttt{game/item.c}: database di cibi, saponi e arredi.
+	\end{itemize}
+	}
+\end{manualpage}
+
+
+\begin{manualpage}[header={Hacking: Grafica}]
+	Vuoi disegnare nuovi personaggi, cibi o mobili?
+
+	\vspace{1mm}
+	{\RaggedRight\fontsize{10}{10}\selectfont
+		\textbf{Impacchettare gli asset}:
+		\begin{enumerate}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+			\item Apri \texttt{eims/data/atlas.xcf} con \textbf{GIMP}.
+			\item Modifica i pixel ($8\times 8$ per i font, $16\times 16$ per cibi e icone).
+			\item Esporta l'immagine come \texttt{eims/data/atlas.bmp}.
+			\item Esegui lo script Python per impacchettare i pixel:
+			      {\fontsize{8}{8}\selectfont
+			      \begin{verbatim}
+cd eims/data && python3 atlas_convert.py
+\end{verbatim}
+			      }
+			      Verrà rigenerato automaticamente il file \texttt{atlas.h}!
+		\end{enumerate}
+
+		\vspace{1mm}
+		\textbf{Aggiungere nuovi cibi o arredi}:\\
+		\vspace{2mm}
+		In \texttt{game/item.c}, aggiungi una riga all'array \texttt{edible\_items} o \texttt{furniture\_items}. Imposta nome, coordinate e punti, poi ricompila!\par
+	}
+\end{manualpage}
+
+
+\begin{manualpage}[header={Note}]
+	{\fontsize{7.5}{9.5}\selectfont
+		Spazio riservato per annotare i traguardi del tuo pet: 
+
+		\vspace{2mm}
+		\textbf{Nome del pet}: \rule{64mm}{0.4pt}
+
+		\vspace{2mm}
+		\textbf{Data di nascita}: \rule{62mm}{0.4pt}
+
+		\vspace{2mm}
+		\textbf{Personalità}: \rule{67mm}{0.4pt}
+
+		\vspace{2mm}
+		\textbf{Cibo preferito}: \rule{64mm}{0.4pt}
+
+		\vspace{2mm}
+		\textbf{Record}: \rule{54mm}{0.4pt}
+
+		\vspace{2mm}
+		\textbf{Mobili del salotto}: \rule{60mm}{0.4pt}
+
+		\vspace{2.5mm}
+		\textbf{Note}:
+		\par\vspace{1.5mm}
+		\rule{\linewidth}{0.4pt}\par\vspace{2.5mm}
+		\rule{\linewidth}{0.4pt}\par\vspace{2.5mm}
+		\rule{\linewidth}{0.4pt}\par\vspace{2.5mm}
+		\rule{\linewidth}{0.4pt}\par
+	}
+\end{manualpage}
+
+
+\begin{manualpage}
+	[
+		header={},
+		image={../figures/rear_view.png}
+	]
+
+	\vspace{10mm}
+
+	Se modifichi questo progetto, fammi vedere cosa ne viene fuori.
+
+	La repository si trova qui: \url{https://github.com/seggiani-luca/\textbf{egg32}/}.
+	Ci sono:
+
+	\vspace{-3mm}
+
+	\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+		\item Il codice del firmware;
+		\item Disegni CAD del circuito e dell'alloggiamento;
+		\item Il sorgente di questo manuale.
+	\end{itemize}
+
+	\hfill
+	Ti amo $\varheartsuit$
+\end{manualpage}
+
+\end{document}
